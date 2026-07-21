@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>待办清单 · Todo List</title>
+  </head>
+  <body class="min-h-screen bg-bg text-ink font-body">
+    <main class="mx-auto max-w-2xl px-4 py-10 sm:py-16">
+      <header class="mb-8 text-center">
+        <h1 class="text-3xl sm:text-4xl font-display font-bold text-primary">
+          我的待办清单
+        </h1>
+        <p class="mt-2 text-sm text-muted">
+          记录每一件小事，勾掉每一项完成
+        </p>
+      </header>
+
+      <section
+        class="rounded-lg border border-line bg-surface shadow-sm"
+      >
+        <!-- 输入区 -->
+        <div class="flex flex-col gap-2 border-b border-line p-4 sm:flex-row">
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="输入新任务，按 Enter 或点击添加…"
+            maxlength="200"
+            class="flex-1 rounded border border-line bg-surface px-3 py-2 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30"
+          />
+          <button
+            id="add-btn"
+            type="button"
+            class="rounded bg-primary px-5 py-2 font-medium text-primary-fg transition hover:opacity-90 active:opacity-80 disabled:opacity-50"
+          >
+            添加
+          </button>
+        </div>
+
+        <!-- 任务列表 -->
+        <ul id="todo-list" class="divide-y divide-line"></ul>
+
+        <!-- 空状态 -->
+        <div
+          id="empty-state"
+          class="hidden px-4 py-10 text-center text-sm text-muted"
+        >
+          <p class="font-medium">暂无任务</p>
+          <p class="mt-1">在上方输入框添加你的第一条待办吧 📝</p>
+        </div>
+
+        <!-- 底部：筛选 + 计数 -->
+        <footer
+          class="flex flex-col gap-3 border-t border-line p-4 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div id="filters" class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn rounded border border-line px-3 py-1 text-sm transition hover:bg-surface-alt"
+            >
+              全部
+            </button>
+            <button
+              type="button"
+              data-filter="active"
+              class="filter-btn rounded border border-line px-3 py-1 text-sm transition hover:bg-surface-alt"
+            >
+              进行中
+            </button>
+            <button
+              type="button"
+              data-filter="completed"
+              class="filter-btn rounded border border-line px-3 py-1 text-sm transition hover:bg-surface-alt"
+            >
+              已完成
+            </button>
+          </div>
+
+          <div
+            id="counters"
+            class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted"
+          >
+            <span>全部：<strong id="count-all" class="text-ink">0</strong></span>
+            <span>
+              进行中：<strong id="count-active" class="text-ink">0</strong>
+            </span>
+            <span>
+              已完成：<strong id="count-completed" class="text-ink">0</strong>
+            </span>
+          </div>
+        </footer>
+      </section>
+
+      <p class="mt-6 text-center text-xs text-muted">
+        数据自动保存在浏览器本地，刷新页面也不会丢失。
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
