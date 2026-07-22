@@ -1,0 +1,35 @@
+/* 全局主题色板 —— 运动打卡小程序 */
+/* 品牌主色：活力珊瑚橙 #ff6b35 —— 运动、活力、能量 */
+/* 辅助色：清新青绿 #00b8a9 —— 健康、恢复 */
+/* motifs: soft-float 卡片 + rounded-pill chips */
+
+page {
+  --bg:          #faf7f2;   /* 页面底色：暖调灰白，比卡片暗一档 */
+  --surface:     #ffffff;   /* 卡片、输入框、行 */
+  --surface-alt: #f3efe8;   /* 分组底色 */
+  --ink:         #1a1613;   /* 正文、标题 */
+  --muted:       #8a847a;   /* 次要文字 */
+  --line:        #ece7df;   /* 分隔线 */
+  --primary:     #ff6b35;   /* 品牌主色：珊瑚橙 */
+  --primary-dark:#e55a28;   /* 主色按压态 */
+  --primary-fg:  #ffffff;
+  --accent:      #00b8a9;   /* 青绿辅助 */
+  --success:     #10b981;
+  --warning:     #f59e0b;
+  --danger:      #ef4444;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-float: 0 8px 24px rgba(60, 40, 20, 0.06);
+
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Helvetica Neue", Helvetica, "Microsoft YaHei", sans-serif;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+/* 全局辅助类 */
+.safe-bottom {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}

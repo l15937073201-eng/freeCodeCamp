@@ -1,0 +1,166 @@
+.detail-page {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-bottom: 80px;
+}
+
+/* Hero */
+.detail-hero {
+  padding: 64px 32px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-hero__emoji {
+  font-size: 96px;
+  line-height: 1;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.15));
+}
+
+.detail-hero__sport {
+  font-size: 44px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 4px;
+}
+
+.detail-hero__date {
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 2px;
+}
+
+/* 数据卡 */
+.detail-card {
+  margin: -32px 32px 24px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  box-shadow: var(--shadow-float);
+  position: relative;
+  z-index: 1;
+}
+
+.detail-metrics {
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--line);
+}
+
+.detail-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.detail-metric__num {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.detail-metric__unit {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.detail-metric__label {
+  font-size: 22px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.detail-note {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--surface-alt);
+  border-radius: 16px;
+}
+
+.detail-note__label {
+  display: block;
+  font-size: 22px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.detail-note__text {
+  font-size: 28px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* 删除 */
+.detail-actions {
+  margin: 32px;
+}
+
+.detail-delete {
+  width: 100%;
+  height: 88px;
+  background: var(--surface);
+  color: var(--danger);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.detail-delete--hover {
+  background: #fef2f2;
+  opacity: 0.9;
+}
+
+.detail-delete::after {
+  border: none;
+}
+
+/* 空状态 / 加载 */
+.detail-empty,
+.detail-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+}
+
+.detail-empty__emoji {
+  font-size: 96px;
+  line-height: 1;
+}
+
+.detail-empty__text {
+  font-size: 32px;
+  color: var(--muted);
+}
+
+.detail-empty__btn {
+  background: var(--primary);
+  color: var(--primary-fg);
+  padding: 16px 48px;
+  border-radius: var(--radius-pill);
+  margin-top: 12px;
+}
+
+.detail-empty__btn--hover {
+  background: var(--primary-dark);
+}
+
+.detail-empty__btn-text {
+  color: var(--primary-fg);
+  font-size: 28px;
+  letter-spacing: 2px;
+}
