@@ -12,6 +12,7 @@ interface TabItem {
 const TABS: TabItem[] = [
   { path: '/pages/index/index',     label: '动态', emoji: '🔥' },
   { path: '/pages/checkin/index',   label: '打卡', emoji: '✅' },
+  { path: '/pages/todo/index',      label: '待办', emoji: '📝' },
   { path: '/pages/mine/index',      label: '我的', emoji: '👤' },
 ]
 
