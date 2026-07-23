@@ -36,3 +36,16 @@ export interface CheckIn {
 }
 
 export interface CurrentUser extends Pick<User, 'id' | 'username' | 'createdAt'> {}
+
+// ============ 待办清单 ============
+export interface Todo {
+  id: string
+  userId: string
+  // 待办内容
+  title: string
+  // 是否完成
+  completed: boolean
+  createdAt: number
+  // 完成时间（未完成时为 0）
+  completedAt: number
+}

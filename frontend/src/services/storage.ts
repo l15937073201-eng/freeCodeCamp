@@ -1,10 +1,11 @@
 import Taro from '@tarojs/taro'
-import type { User, CheckIn, CurrentUser, SportType } from '../types'
+import type { User, CheckIn, CurrentUser, SportType, Todo } from '../types'
 
 // 数据键值（本地存储）
 const KEY_USERS = 'sportapp_users'
 const KEY_CURRENT_USER = 'sportapp_current_user'
 const KEY_CHECKINS = 'sportapp_checkins'
+const KEY_TODOS = 'sportapp_todos'
 
 // ============ 工具 ============
 function uid(): string {
@@ -244,4 +245,105 @@ export function getRecentCheckIns(limit = 20): Array<CheckIn & { username: strin
     .sort((a, b) => b.createdAt - a.createdAt)
     .slice(0, limit)
     .map((c) => ({ ...c, username: userMap.get(c.userId) || '匿名' }))
+}
+
+// ============ 待办清单 ============
+export function getTodos(): Todo[] {
+  return Taro.getStorageSync(KEY_TODOS) || []
+}
+
+function saveTodos(list: Todo[]): void {
+  Taro.setStorageSync(KEY_TODOS, list)
+}
+
+/**
+ * 获取某用户的所有待办（未完成在前，按创建时间倒序；已完成按完成时间倒序）
+ */
+export function getMyTodos(userId: string): Todo[] {
+  const list = getTodos().filter((t) => t.userId === userId)
+  const pending = list
+    .filter((t) => !t.completed)
+    .sort((a, b) => b.createdAt - a.createdAt)
+  const done = list
+    .filter((t) => t.completed)
+    .sort((a, b) => b.completedAt - a.completedAt)
+  return [...pending, ...done]
+}
+
+/**
+ * 添加待办
+ */
+export function addTodo(userId: string, title: string): Todo | null {
+  const text = title.trim()
+  if (!text) return null
+  const list = getTodos()
+  const newTodo: Todo = {
+    id: uid(),
+    userId,
+    title: text,
+    completed: false,
+    createdAt: Date.now(),
+    completedAt: 0,
+  }
+  saveTodos([...list, newTodo])
+  return newTodo
+}
+
+/**
+ * 切换待办完成状态
+ */
+export function toggleTodo(id: string): void {
+  const list = getTodos()
+  const idx = list.findIndex((t) => t.id === id)
+  if (idx === -1) return
+  const item = list[idx]
+  list[idx] = {
+    ...item,
+    completed: !item.completed,
+    completedAt: !item.completed ? Date.now() : 0,
+  }
+  saveTodos(list)
+}
+
+/**
+ * 删除待办
+ */
+export function deleteTodo(id: string): void {
+  const list = getTodos().filter((t) => t.id !== id)
+  saveTodos(list)
+}
+
+/**
+ * 清空某用户的所有已完成待办
+ */
+export function clearCompletedTodos(userId: string): void {
+  const list = getTodos().filter((t) => !(t.userId === userId && t.completed))
+  saveTodos(list)
+}
+
+/**
+ * 获取某用户的待办统计
+ */
+export function getTodoStats(userId: string): {
+  total: number
+  completed: number
+  pending: number
+  todayCompleted: number
+} {
+  const my = getTodos().filter((t) => t.userId === userId)
+  const todayStart = startOfDay(new Date()).getTime()
+  let completed = 0
+  let todayCompleted = 0
+  for (const t of my) {
+    if (t.completed) {
+      completed += 1
+      if (t.completedAt >= todayStart) todayCompleted += 1
+    }
+  }
+  return {
+    total: my.length,
+    completed,
+    pending: my.length - completed,
+    todayCompleted,
+  }
 }
